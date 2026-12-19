@@ -1,0 +1,10 @@
+{
+    "author": "Vinzent03 / 中文维护：jwhung",
+    "authorUrl": "https://github.com/jwhung/obsidian-git-zh",
+    "id": "obsidian-git-zh",
+    "name": "Git 中文版",
+    "description": "Obsidian Git 的非官方简体中文维护版，保留 Git 版本控制、自动备份、提交、拉取、推送及历史记录等功能。",
+    "isDesktopOnly": false,
+    "fundingUrl": "https://ko-fi.com/vinzent",
+    "version": "2.40.0-zh.1"
+}
