@@ -1,82 +1,86 @@
-# Obsidian Git 中文版
+**English** | [简体中文](README.zh-CN.md)
 
-**非官方简体中文维护版**。本项目基于 [Vinzent03/obsidian-git](https://github.com/Vinzent03/obsidian-git) 的 **v2.40.0**，原项目作者为 [Vinzent03](https://github.com/Vinzent03) 和 Denis Olehov。本项目与原作者及其团队无关，不代表官方版本。
+# Obsidian Git — Simplified Chinese Edition (Unofficial)
 
-原项目：<https://github.com/Vinzent03/obsidian-git>  
-上游许可：[MIT License](https://github.com/Vinzent03/obsidian-git/blob/master/LICENSE)
+**Unofficial Simplified Chinese maintenance build.** This project is based on **v2.40.0** of [Vinzent03/obsidian-git](https://github.com/Vinzent03/obsidian-git). The original project was created by [Vinzent03](https://github.com/Vinzent03) and Denis Olehov. This project is not affiliated with or endorsed by the original authors or their team.
 
-## 功能
+- Upstream repository: <https://github.com/Vinzent03/obsidian-git>
+- Upstream license: [MIT License](https://github.com/Vinzent03/obsidian-git/blob/master/LICENSE)
 
-在保留上游插件全部 Git 功能的基础上，将界面文案翻译为简体中文：
+## Features
 
-- 插件设置界面
-- 命令面板中的 Git 命令
-- 源代码管理视图、提交菜单和差异视图标题
-- 状态栏提示
-- 常见操作通知、错误提示和对话框文案
+This build keeps all upstream Git features and translates the interface into Simplified Chinese:
 
-插件的核心 Git 逻辑未做修改。自动提交、自动推送、自动拉取等设置保持上游默认值（默认关闭）。
+- Plugin settings
+- Git commands in the command palette
+- Source Control view, commit menu, and diff view titles
+- Status bar messages
+- Common operation notices, error messages, and dialog text
 
-## 安装
+The core Git logic is unchanged. Automatic commit, automatic push, and automatic pull keep the upstream defaults (disabled).
 
-本仓库使用独立的插件 ID `obsidian-git-zh`，不会与官方插件的 ID `obsidian-git` 冲突。
+## Installation
 
-1. 在 Obsidian 中停用官方 Git 插件（如果已安装），避免两个插件同时操作同一个仓库。
-2. 在本机 Vault 目录下创建 `.obsidian/plugins/obsidian-git-zh/`。
-3. 将本仓库根目录的 `main.js`、`manifest.json`、`styles.css` 三个文件复制进去。
-4. 重启或重新加载 Obsidian，然后进入 **设置 → 第三方插件**，启用 **Git 中文版**。
+This repository uses the separate plugin ID `obsidian-git-zh`, so it does not collide with the official plugin ID `obsidian-git`.
 
-安装后，左侧功能区会显示「打开 Git 源代码管理」，命令面板中的命令前缀为「Git 中文版」。
+1. Disable the official Git plugin in Obsidian, if installed, so that two plugins do not operate on the same repository.
+2. Create `.obsidian/plugins/obsidian-git-zh/` inside your Vault.
+3. Copy `main.js`, `manifest.json`, and `styles.css` from the root of this repository into that folder.
+4. Restart or reload Obsidian, then enable **Git 中文版** under **Settings → Community plugins**.
 
-桌面端的 GitHub 身份与提交作者配置位于插件设置的「提交作者」区域。推送和拉取沿用系统 Git 的认证方式（例如 macOS 钥匙串），本仓库不保存也不分发任何令牌或凭据。
+After installation, the ribbon shows "打开 Git 源代码管理" and commands in the command palette are prefixed with "Git 中文版".
 
-## 仓库结构
+On desktop, the GitHub identity and commit-author settings are under "提交作者" in the plugin settings. Push and pull authentication uses your system Git credentials (for example, the macOS Keychain). This repository does not store or distribute tokens or credentials.
+
+## Repository layout
 
 ```text
 .
-├── LICENSE                         上游 MIT 许可证及修改版权声明
-├── README.md                       本文件
-├── manifest.json                   插件清单（ID：obsidian-git-zh）
-├── main.js                         已应用中文补丁的插件主文件
-├── styles.css                      上游插件样式
+├── LICENSE                         Upstream MIT license
+├── README.md                       English documentation (this file)
+├── README.zh-CN.md                 Simplified Chinese documentation
+├── manifest.json                   Plugin manifest (ID: obsidian-git-zh)
+├── main.js                         Plugin bundle with the Chinese patch applied
+├── styles.css                      Upstream plugin stylesheet
 └── patch/
-    ├── README.md                   补丁实现与重新应用方法
-    ├── apply.py                    可复现的补丁脚本
-    ├── zh-map.json                 中文词库
-    └── zh-wrapper-template.js      运行时文案翻译包装
+    ├── README.md                   Patch notes (English)
+    ├── README.zh-CN.md             Patch notes (Simplified Chinese)
+    ├── apply.py                    Reproducible patch script
+    ├── zh-map.json                 Chinese translation dictionary
+    └── zh-wrapper-template.js      Runtime text-translation wrapper
 ```
 
-仓库根目录的 `main.js` 由上游 v2.40.0 的 `main.js` 配合 `patch/` 目录中的词库和脚本生成，可用如下命令复核：
+The root `main.js` is generated from the upstream v2.40.0 `main.js` using the dictionary and script under `patch/`. You can reproduce it with:
 
 ```bash
 python3 patch/apply.py --upstream /path/to/upstream-2.40.0/main.js --output main.js
 ```
 
-## 兼容性
+## Compatibility
 
-- 基于上游 **v2.40.0**，仅针对该版本的构建产物适配。
-- 已在 macOS 的 Obsidian 1.12.7 上验证桌面端界面。
-- 移动端、Windows 和上游其他版本未测试。
+- Based on upstream **v2.40.0**; the patch targets that release bundle only.
+- Verified on the desktop interface in Obsidian 1.12.7 on macOS.
+- Mobile, Windows, and other upstream versions have not been tested.
 
-中文补丁是对上游编译后的 `main.js` 做文案替换，不包含上游 TypeScript 源码。上游发布新版本后，需要按 [patch/README.md](patch/README.md) 重新适配。
+The Chinese patch works on the compiled upstream `main.js`; no upstream TypeScript source is included. New upstream releases require re-adaptation as described in [patch/README.md](patch/README.md).
 
-## 改动内容
+## What changed
 
-- 将设置界面、命令面板、菜单、视图标签、状态栏、通知和常见对话框文案翻译为简体中文。
-- 将 `manifest.json` 的插件 ID 设为 `obsidian-git-zh`，名称为「Git 中文版」，版本为 `2.40.0-zh.1`。
-- 保留上游作者信息、功能逻辑和默认行为。
-- `main.js` 中注入运行时翻译包装并对显示文案做替换，详见 [patch/README.md](patch/README.md)。
+- Translated the settings UI, command palette, menus, view labels, status bar, notifications, and common dialog text into Simplified Chinese.
+- Set the plugin ID in `manifest.json` to `obsidian-git-zh`, with the display name "Git 中文版" and version `2.40.0-zh.1`.
+- Preserved upstream author information, functional logic, and default behavior.
+- Injected a runtime translation wrapper into `main.js` and replaced display strings; see [patch/README.md](patch/README.md) for details.
 
-## 捐赠说明
+## Donations
 
-**本插件的捐赠功能和链接是捐赠给原作者，不是给中文版维护者。**
+**Donation features and links in this plugin go to the original author, not to the Chinese-edition maintainer.**
 
-插件设置中显示的「支持原作者」「捐赠给原作者」以及 Ko-fi 按钮，均指向上游原作者 Vinzent03 的捐赠页面：<https://ko-fi.com/vinzent>。捐赠款项归原作者所有；中文版维护者 jwhung 不接受捐赠。
+The "支持原作者" (Support the original author), "捐赠给原作者" (Donate to the original author), and Ko-fi controls in the plugin settings all point to the upstream author Vinzent03's donation page: <https://ko-fi.com/vinzent>. Donations belong to the original author; the Chinese-edition maintainer jwhung does not accept donations.
 
-## 许可
+## License
 
-- 上游代码及原始许可：Copyright (c) 2020 Vinzent03, Denis Olehov，MIT License。
-- 本仓库中的中文翻译及修改：Copyright (c) 2026 jwhung，同样以 MIT License 发布。
-- 完整许可文本见 [LICENSE](LICENSE)。
+- Upstream code and original license: Copyright (c) 2020 Vinzent03, Denis Olehov, MIT License.
+- Chinese translation and modifications in this repository: Copyright (c) 2026 jwhung, also released under the MIT License.
+- The complete license text is in [LICENSE](LICENSE).
 
-请在使用或分发时保留 `LICENSE` 及上述原作者署名。原项目的捐赠链接仍保留在 `manifest.json` 中，以支持上游作者：[ko-fi.com/vinzent](https://ko-fi.com/vinzent)。
+Please retain `LICENSE` and the original author attribution when using or redistributing this project. The upstream donation link remains in `manifest.json` to support the original author: [ko-fi.com/vinzent](https://ko-fi.com/vinzent).
